@@ -1,26 +1,34 @@
 root
 * event
   * timer
-    * second
-    * minute
-    * ...
+    * state
+      * second
+      * minute
+      * ...
   * env
-    * dusk
-    * dawn
-    * rain
+    * state
+      * dusk
+      * dawn
+      * rain
 * loc
   * outside
     * state
       * temperature
+         * 01
+         * ...
       * humidity
-      * light1
+        * 01
+        * 02
+      * light
+        * 01
+        * 02
       * ...
     * set
       * light1
   * room1
     * state
       * temperature
-      * light1
+      * light
       * ...
     * set
       * light1
@@ -46,10 +54,10 @@ root
      * ...
    * heating
      * state
-       * tempSpeicher
-       * vl
-       * rl
-       * ...
+       * temperature
+         * vl
+         * rl
+         * ...
      * set
        * ...
    * ventilation
@@ -57,7 +65,22 @@ root
 * dev
   * dev1
     * state
-      * status
-      * channelConfig00..99?
+      * status : online/offline
+      * channelConfig
+        * temperature
+          * 0 : akm/loc/room1/state/temperature/01 [R]
+          * 1 : ...
+        * humidity : akm/loc/room1/state/humidity/01
       * logger
-    * 
+    * set
+
+Dev1 fährt hoch:
+
+dev1 aboniert "akm/dev/dev1/state/channelConfig/#"
+und schickt message
+akm/dev/dev1/state/status : online
+und last will akm/dev/dev1/state/status : offline
+und bekommt
+akm/dev/dev1/state/channelConfig/temperature/0 : akm/loc/room1/state/temperature/01
+akm/dev/dev1/state/channelConfig/humidity/0 : akm/loc/room1/state/humidity/01
+
