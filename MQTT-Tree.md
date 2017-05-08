@@ -13,4 +13,51 @@ root
     * state
       * temperature
       * humidity
-      * 
+      * light1
+      * ...
+    * set
+      * light1
+  * room1
+    * state
+      * temperature
+      * light1
+      * ...
+    * set
+      * light1
+      * ....
+   * room...
+     * state
+       * ...
+     * set
+       * ...
+   * gasmeter
+     * state
+       * power
+       * counter
+       * displayCounterValue
+       * lastCounterValue
+     * set
+       * displayCounterValue
+   * powermeter
+     * ...
+   * pvmeter
+     * ...
+   * pvconverter
+     * ...
+   * heating
+     * state
+       * tempSpeicher
+       * vl
+       * rl
+       * ...
+     * set
+       * ...
+   * ventilation
+     * ...
+* dev
+  * dev1
+    * state
+      * status
+      * channelConfig00..99?
+      * logger
+    * 
